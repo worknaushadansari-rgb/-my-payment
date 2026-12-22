@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Payment</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef3ff;
+ color:#172554;
+}
+.container{
+ max-width:420px;
+ margin:55px auto;
+ padding:25px;
+ background:white;
+ border-radius:20px;
+ box-shadow:0 8px 30px #0001;
+ text-align:center;
+}
+.logo{font-size:28px;font-weight:bold;color:#1757d5}
+.subtitle{color:#64748b;font-size:14px}
+.amount{
+ width:100%;padding:15px;margin:20px 0;
+ border:1px solid #cbd5e1;border-radius:10px;
+ font-size:18px;text-align:center;
+}
+.pay{
+ display:block;width:100%;padding:16px;
+ background:#1757d5;color:white;
+ border:0;border-radius:10px;
+ font-size:17px;font-weight:bold;
+ text-decoration:none;
+ cursor:pointer;
+}
+.details{
+ margin-top:25px;padding:15px;
+ background:#f1f5ff;border-radius:12px;
+ font-size:14px;line-height:2;
+}
+.copy{
+ border:0;background:#dbeafe;color:#1746a2;
+ padding:9px 15px;border-radius:8px;
+ cursor:pointer;
+}
+.note{font-size:12px;color:#64748b;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="container">
+ <div class="logo">MY PAYMENT</div>
+ <p class="subtitle">Personal UPI Payment</p>
+
+ <h3>Enter Payment Amount</h3>
+ <input class="amount" id="amount" type="number"
+ placeholder="Enter amount ₹" min="1" step="0.01">
+
+ <button class="pay" onclick="payNow()">
+ Pay with UPI
+ </button>
+
+ <div class="details">
+  <b>Payee Name:</b> Naushad<br>
+  <b>UPI ID:</b> pro.4@ptyes<br>
+  <button class="copy" onclick="copyUPI()">Copy UPI ID</button>
+ </div>
+
+ <p class="note">
+ Payments are processed through your UPI app.
+ Always verify the payee details before paying.
+ </p>
+</div>
+
+<script>
+const upiId = "pro.4@ptyes";
+const payee = "Naushad";
+
+function payNow(){
+ const amount = document.getElementById("amount").value;
+
+ if(!amount || Number(amount)<=0){
+  alert("Please enter a valid amount");
+  return;
+ }
+
+ const link = "upi://pay?pa="+encodeURIComponent(upiId)
+ +"&pn="+encodeURIComponent(payee)
+ +"&am="+encodeURIComponent(amount)
+ +"&cu=INR";
+
+ window.location.href = link;
+}
+
+function copyUPI(){
+ navigator.clipboard.writeText(upiId)
+ .then(()=>alert("UPI ID copied!"))
+ .catch(()=>alert("UPI ID: "+upiId));
+}
+</script>
+</body>
+</html>
